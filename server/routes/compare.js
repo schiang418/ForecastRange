@@ -6,6 +6,7 @@ const { autoBackfillIfNeeded } = require('../ivBackfill');
 const { getEasternDate, ensureIVHistoryTable } = require('../db');
 const { buildComparison, generateNarrative, generatePremiumNarrative } = require('../compare');
 
+const { requireUnlock } = require('../actionLock');
 const router = express.Router();
 
 /**
@@ -81,7 +82,7 @@ router.post('/', async (req, res) => {
  * Generates AI narrative from an existing comparison result.
  * Separate endpoint so it's only called on user request.
  */
-router.post('/narrative', async (req, res) => {
+router.post('/narrative', requireUnlock, async (req, res) => {
   try {
     const { comparison } = req.body;
     if (!comparison?.tickers || comparison.tickers.length < 2) {
@@ -107,7 +108,7 @@ router.post('/narrative', async (req, res) => {
  * Premium-aware AI narrative: analyzes both volatility metrics AND real
  * credit spread pricing across tickers.
  */
-router.post('/premium-narrative', async (req, res) => {
+router.post('/premium-narrative', requireUnlock, async (req, res) => {
   try {
     const { comparison, spreadsByTicker } = req.body;
     if (!comparison?.tickers || comparison.tickers.length < 2) {

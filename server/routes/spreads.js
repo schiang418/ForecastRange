@@ -1,4 +1,5 @@
 const express = require('express');
+const { requireUnlock } = require('../actionLock');
 const router = express.Router();
 
 /**
@@ -8,7 +9,7 @@ const router = express.Router();
  * Sends forecast data to Claude for credit spread trade analysis.
  * Only called on user request (button click).
  */
-router.post('/', async (req, res) => {
+router.post('/', requireUnlock, async (req, res) => {
   try {
     const apiKey = process.env.ANTHROPIC_API_KEY;
     if (!apiKey) {
@@ -185,7 +186,7 @@ function buildSpreadDataBlock(f) {
  * Premium-aware spread analysis: sends forecast data PLUS real credit spread
  * pricing (premiums, IVs, max loss) to Claude for optimized recommendations.
  */
-router.post('/premium-aware', async (req, res) => {
+router.post('/premium-aware', requireUnlock, async (req, res) => {
   try {
     const apiKey = process.env.ANTHROPIC_API_KEY;
     if (!apiKey) {
