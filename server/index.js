@@ -14,6 +14,7 @@ const PORT = process.env.PORT || 3000;
 
 // Middleware
 app.use(express.json());
+app.post('/api/unlock', require('./actionLock').unlock); // password for the paid actions
 
 // API Routes
 app.use('/api/forecast', forecastRouter);

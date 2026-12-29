@@ -5,6 +5,7 @@
   "main": "server/index.js",
   "scripts": {
     "start": "node server/index.js",
+    "test": "node --test test/actionLock.test.js",
     "dev:server": "node server/index.js",
     "dev:client": "npx vite --config vite.config.js",
     "build": "npx vite build --config vite.config.js",
